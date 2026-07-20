@@ -1,0 +1,10 @@
+# Verdi Debugging Commands
+
+# Open the compiled design and the generated waveform database (FSDB)
+verdi -ssf full_adder.fsdb &
+
+# Useful Verdi CLI/GUI Shortcuts:
+# - 'n' : Next (step over)
+# - 's' : Step (step into)
+# - 'x' : Trace driver of a signal
+# - 'L' : Reload design and waveform

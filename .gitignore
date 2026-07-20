@@ -1,0 +1,50 @@
+# EDA Tool Logs & Temp files
+*.log
+*.svf
+*.pvl
+*.syn
+*.mr
+*.pvg
+*.cmd
+*~
+*.bak
+*.old
+*.history
+
+# Synopsys Design Compiler
+alib-52/
+command.log
+default.svf
+*.mapped.*
+*.unmapped.*
+*.ddc
+
+# Synopsys IC Compiler II
+*.ndm
+*.mw
+work_dir/
+icc2_output/
+
+# Synopsys PrimeTime
+pt_output/
+*.sdf
+*.spef
+
+# VCS & Verdi
+simv
+simv.daidir/
+csrc/
+ucli.key
+*.vpd
+*.fsdb
+novas.rc
+novas.conf
+verdiLog/
+
+# Reports
+reports/*
+!reports/.gitkeep
+
+# Output Layout
+results/*.gds
+results/*.gds.gz

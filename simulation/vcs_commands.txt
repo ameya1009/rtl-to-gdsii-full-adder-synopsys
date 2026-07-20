@@ -1,0 +1,11 @@
+# VCS Simulation Commands
+
+# 1. Compile the RTL and Testbench
+# Options:
+# -full64 : Use 64-bit architecture
+# -sverilog : Enable SystemVerilog parsing (if applicable)
+# -debug_access+all : Enable full debug visibility for Verdi
+vcs -full64 -sverilog -debug_access+all ../rtl/full_adder.v ../tb/full_adder_tb.v -l vcs_compile.log
+
+# 2. Run the simulation
+./simv -l simv.log
