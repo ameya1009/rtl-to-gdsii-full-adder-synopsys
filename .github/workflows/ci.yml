@@ -1,0 +1,56 @@
+name: RTL & Docs CI
+
+on:
+  push:
+    branches: [main, "chore/*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verilog-lint:
+    name: Verilog-2001 Compile & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog & Verilator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog verilator
+
+      - name: Compile RTL with Icarus Verilog (Verilog-2001)
+        run: iverilog -g2001 -Wall -s full_adder -tnull rtl/full_adder.v
+
+      - name: Lint RTL with Verilator
+        run: verilator --lint-only -Wall rtl/full_adder.v
+
+      - name: Check testbench syntax with Icarus Verilog
+        run: iverilog -g2001 -Wall -tnull rtl/full_adder.v tb/full_adder_tb.v
+
+  docs-check:
+    name: Validate Markdown Links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check relative links in README.md
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          root = pathlib.Path(".")
+          text = (root / "README.md").read_text(encoding="utf-8")
+          links = re.findall(r"\[[^\]]*\]\(([^)]+)\)", text)
+          missing = []
+          for target in links:
+              if target.startswith(("http://", "https://", "#")):
+                  continue
+              clean = target.split("#", 1)[0]
+              if not clean or not (root / clean).exists():
+                  missing.append(target)
+          if missing:
+              print("Missing links:", missing, file=sys.stderr)
+              sys.exit(1)
+          print(f"Verified {len(links)} links in README.md (0 missing local targets).")
+          PY
