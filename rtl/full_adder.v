@@ -33,7 +33,7 @@ module full_adder (
 
     // Combinational Addition
     // We use a simple '+' operator, allowing Design Compiler to choose the best adder architecture.
-    assign add_result = A_reg + B_reg + Cin_reg;
+    assign add_result = {1'b0, A_reg} + {1'b0, B_reg} + {4'b0000, Cin_reg};
 
     // Output Registration
     always @(posedge clk or negedge rst_n) begin
