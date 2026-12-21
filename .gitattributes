@@ -1,0 +1,7 @@
+*.v linguist-language=Verilog
+docs/** linguist-documentation
+results/** linguist-documentation
+images/** linguist-documentation
+waveforms/** linguist-documentation
+simulation/** linguist-documentation
+*.md linguist-documentation
